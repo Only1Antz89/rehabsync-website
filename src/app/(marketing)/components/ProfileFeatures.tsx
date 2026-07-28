@@ -1,7 +1,8 @@
 import SectionHeading from './SectionHeading';
 import { AnimatedItem, AnimatedSection } from './AnimatedSection';
-import { ClinicalImageFrame, GlassPanel, PageHero } from './Glass';
+import { GlassPanel, PageHero } from './Glass';
 import { ProfileCta } from './ProfileCta';
+import { ProductIllustration } from './ProductIllustration';
 import { getWebsiteConfig } from '@/lib/website-config';
 import type { ResolvedWebsiteConfig } from '@/lib/website-config';
 import { visibleIn } from '@/lib/profiles/types';
@@ -13,7 +14,6 @@ export async function ProfileFeatures({ config }: { config?: ResolvedWebsiteConf
   const content = resolved.content;
   const route = content.routes.find((r) => r.path === 'features');
   const features = visibleIn(content.features, content.profile);
-  const screenshot = visibleIn(content.screenshots, content.profile).at(-1);
 
   return (
     <>
@@ -25,7 +25,7 @@ export async function ProfileFeatures({ config }: { config?: ResolvedWebsiteConf
         <ProfileCta cta={content.primaryCTA} size="lg" />
       </PageHero>
 
-      {screenshot && (
+      {(
         <AnimatedSection className="mkt-section-band">
           <div className="mkt-container">
             <div
@@ -45,12 +45,7 @@ export async function ProfileFeatures({ config }: { config?: ResolvedWebsiteConf
                 />
               </AnimatedItem>
               <AnimatedItem>
-                <ClinicalImageFrame
-                  src={screenshot.src}
-                  alt={screenshot.alt}
-                  ratio="1.08 / 1"
-                  style={{ borderRadius: 28 }}
-                />
+                <ProductIllustration content={content} />
               </AnimatedItem>
             </div>
           </div>

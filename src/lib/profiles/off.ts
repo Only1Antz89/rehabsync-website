@@ -387,14 +387,20 @@ export const OFF_PROFILE: WebsiteOfferingProfile = {
   },
 
   // Deliberately restricted to imagery with no clinical interpretation on screen.
-  screenshots: [
-    {
-      minProfile: 'off',
-      src: '/marketing/ai-physio-hero.jpg',
-      alt: 'Physiotherapist working with a patient in a modern clinic',
-      caption: 'Practice management built around the clinic day.',
-    },
-  ],
+  /**
+   * Product imagery.
+   *
+   * Deliberately EMPTY. The site previously used stock photography that showed no product, and a
+   * fabricated screenshot would show capabilities this offering may not include while reading as
+   * evidence of what the software does. Pages render `ProductIllustration` instead — a schematic
+   * drawn from this manifest's own feature list, labelled as an illustration, depicting no clinical
+   * values.
+   *
+   * Real per-profile captures belong here once they exist. The `minProfile` rules still apply: a
+   * capture containing a disabled clinical feature is not publishable in a profile that excludes it,
+   * whatever its caption says. Caption for reference: "Illustration of the practice-management workspace. Not a product screenshot."
+   */
+  screenshots: [],
 
   // No testimonials are published in this profile: none currently carry an attributable, approved
   // evidence source, and an unevidenced quote is not publishable in any profile.

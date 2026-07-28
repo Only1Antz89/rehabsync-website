@@ -255,6 +255,18 @@ export function validateProfile(profile: WebsiteOfferingProfile): ProfileValidat
       fail(`metrics[${i}]`, `Metric '${metric.value}' has no approved evidence source`);
     }
   });
+  // A screenshot claims to depict the real product. Until per-profile captures exist, publishing
+  // one would either show a capability this offering excludes or be a fabrication — so the manifests
+  // carry none and the pages render a labelled illustration instead.
+  profile.screenshots.forEach((shot, i) => {
+    if (!shot.caption?.toLowerCase().includes('illustration')) {
+      fail(
+        `screenshots[${i}]`,
+        'A screenshot must either be a real product capture reviewed against this profile, or be captioned as an illustration.',
+      );
+    }
+  });
+
   profile.testimonials.forEach((t, i) => {
     if (!t.evidenceSource?.trim()) {
       fail(`testimonials[${i}]`, 'A testimonial requires an approved evidence source');

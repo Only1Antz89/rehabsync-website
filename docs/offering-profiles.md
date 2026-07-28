@@ -283,10 +283,15 @@ than this website.
 
 1. **The content audit is a heuristic.** See §4. Structural gating and human review are the real
    controls.
-2. **Screenshots are placeholders.** Both profiles that show imagery use the same two stock photographs
-   (`/marketing/ai-physio-hero.jpg`, `/marketing/ai-workflow.jpg`), neither of which shows product UI.
-   Real product screenshots must be captured per profile before they can be published — a screenshot
-   containing a disabled clinical feature would violate the profile rules regardless of the alt text.
+2. **Imagery is an illustration, not the product.** Stock photography has been removed.
+   `ProductIllustration` renders a schematic drawn from the active manifest's own feature list, so it
+   can only depict capabilities the published offering includes, and it shows no clinical values — no
+   scores, percentages, risk bands or predicted dates. It is captioned as an illustration.
+
+   The `screenshots` arrays are deliberately empty, and the validator now requires any future entry to
+   be either a reviewed real capture or captioned as an illustration. Real per-profile captures still
+   need taking; a capture containing a disabled clinical feature is not publishable in a profile that
+   excludes it, whatever its caption says.
 3. **No testimonials are published in any profile.** None currently carry an attributable, approved
    evidence source. The type and validator support them; the content does not exist yet.
 4. **`/blog` content is not profile-aware.** The route is gated to the full profile, but the articles

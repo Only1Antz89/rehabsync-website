@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MoveRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { AnimatedItem, AnimatedSection } from './AnimatedSection';
-import { ClinicalImageFrame, GlassPanel, GradientButton, MetricRail } from './Glass';
+import { GlassPanel, GradientButton, MetricRail } from './Glass';
 import { ProfileCta } from './ProfileCta';
 import { ImpactGoals } from './ImpactGoals';
+import { ProductIllustration } from './ProductIllustration';
 import { getWebsiteConfig } from '@/lib/website-config';
 import type { ResolvedWebsiteConfig } from '@/lib/website-config';
 import { visibleIn } from '@/lib/profiles/types';
@@ -31,7 +32,6 @@ export async function ProfileHome({ config }: { config?: ResolvedWebsiteConfig }
 
   const solutions = visibleIn(content.solutions, content.profile).slice(0, 6);
   const metrics = visibleIn(content.metrics, content.profile);
-  const heroImage = visibleIn(content.screenshots, content.profile)[0];
 
   return (
     <div className="mkt-home-flow">
@@ -110,17 +110,11 @@ export async function ProfileHome({ config }: { config?: ResolvedWebsiteConfig }
               </div>
             </div>
 
-            {heroImage && (
-              <div className="mkt-hero-media" style={{ position: 'relative' }}>
-                <ClinicalImageFrame
-                  src={heroImage.src}
-                  alt={heroImage.alt}
-                  ratio="1 / 1"
-                  priority
-                  style={{ borderRadius: 28 }}
-                />
-              </div>
-            )}
+            {/* A profile-drawn illustration rather than stock photography or a fabricated screenshot:
+                it can only show capabilities this offering includes, and depicts no clinical values. */}
+            <div className="mkt-hero-media" style={{ position: 'relative' }}>
+              <ProductIllustration content={content} />
+            </div>
           </div>
         </div>
       </section>
