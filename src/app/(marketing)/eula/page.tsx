@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 import { EulaDocument } from '@/components/EulaDocument';
 
-export const metadata: Metadata = {
-  title: 'End User Licence Agreement — RehabSync',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('eula');
+}
 
-export default function EulaPage() {
+export default async function EulaPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('eula');
   return (
     <main style={{ background: '#f8fafc', padding: '3.5rem 1.5rem' }}>
       <div

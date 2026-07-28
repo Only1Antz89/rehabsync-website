@@ -15,7 +15,15 @@ const NAV_LINKS = [
   { label: 'About', href: '/about' },
 ];
 
-export default function MarketingNav() {
+/**
+ * `publishedPaths` comes from the active offering profile (resolved server-side in the layout), so the
+ * nav never links to a page the published profile does not offer. Omitted = show every link, which
+ * only happens if a caller forgets to pass it.
+ */
+export default function MarketingNav({ publishedPaths }: { publishedPaths?: string[] } = {}) {
+  const links = publishedPaths
+    ? NAV_LINKS.filter((link) => publishedPaths.includes(link.href))
+    : NAV_LINKS;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -60,7 +68,7 @@ export default function MarketingNav() {
             <BrandLogo />
 
             <div className="mkt-desktop-only" style={{ alignItems: 'center', gap: 8 }}>
-              {NAV_LINKS.map((link) => (
+              {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -135,7 +143,7 @@ export default function MarketingNav() {
               <BrandLogo />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              {NAV_LINKS.map((link) => (
+              {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

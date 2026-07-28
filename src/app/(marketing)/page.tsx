@@ -1,18 +1,22 @@
 import type { Metadata } from 'next';
-import HomeExperience from './components/HomeExperience';
-import { JsonLd, softwareApplicationSchema } from '../../lib/structured-data';
-import { SITE_URL } from '../../lib/site';
+import { ProfileHome } from './components/ProfileHome';
+import { JsonLd } from '../../lib/structured-data';
+import { profileMetadata } from '../../lib/profile-metadata';
+import { softwareApplicationSchemaFor } from '../../lib/structured-data';
+import { getWebsiteConfig } from '../../lib/website-config';
 
-export const metadata: Metadata = {
-  alternates: { canonical: SITE_URL },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('');
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const config = await getWebsiteConfig();
   return (
     <>
-      {/* Product structured data — helps Google + AI engines describe RehabSync. */}
-      <JsonLd data={softwareApplicationSchema} />
-      <HomeExperience />
+      {/* Product structured data, built from the active profile so the machine-readable feature list
+          never advertises a capability the published offering does not include. */}
+      <JsonLd data={softwareApplicationSchemaFor(config.content)} />
+      <ProfileHome />
     </>
   );
 }

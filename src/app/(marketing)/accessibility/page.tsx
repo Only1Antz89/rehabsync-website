@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/accessibility' },
-  title: 'Accessibility Statement',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('accessibility');
+}
 
 const sectionStyle: React.CSSProperties = {
   marginBottom: '2rem',
@@ -36,7 +37,9 @@ const liStyle: React.CSSProperties = {
   marginBottom: '0.35rem',
 };
 
-export default function AccessibilityPage() {
+export default async function AccessibilityPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('accessibility');
   return (
     <section
       className="mkt-section"

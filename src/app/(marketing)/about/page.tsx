@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 import { HeartPulse, LineChart, ShieldCheck, Timer } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { AnimatedItem, AnimatedSection } from '../components/AnimatedSection';
 import { ClinicalImageFrame, GlassPanel, MetricRail, PageHero } from '../components/Glass';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/about' },
-  title: 'About',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('about');
+}
 
 const values = [
   {
@@ -32,7 +33,9 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('about');
   return (
     <>
       <PageHero
