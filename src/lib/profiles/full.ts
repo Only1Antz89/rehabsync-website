@@ -557,6 +557,64 @@ export const FULL_PROFILE: WebsiteOfferingProfile = {
     },
   ],
 
+  /**
+   * Design goals — what the product is built to achieve, stated as targets rather than results.
+   *
+   * This is where the previously-published statistics ("4.5hrs saved weekly", "73% better adherence",
+   * "2.3x faster notes", "8+ billable slots") have been reframed. Each is now:
+   *   • an explicit target, not a claim about what customers have achieved;
+   *   • traceable via `basis`, which is rendered on the page next to the target;
+   *   • rendered in its own section under a "what we are working towards" heading;
+   *   • excluded from JSON-LD, which has no way to express aspiration.
+   *
+   * The adherence goal is gated to this profile because it depends on capabilities only full mode
+   * offers. It is worded as an aim with a stated dependency on clinical use, not as an outcome the
+   * software delivers on its own.
+   */
+  impactGoals: [
+    {
+      minProfile: 'off',
+      metric: 'Clinician time returned',
+      target: 'Around four hours a week',
+      description:
+        'Drafted documentation, automated follow-ups and one place for records, aimed at giving each clinician most of a working half-day back.',
+      basis:
+        'Internal design target derived from time-and-motion estimates during discovery, assuming full use of drafted documentation. Not an independently measured outcome.',
+      horizon: 'per clinician, per week',
+    },
+    {
+      minProfile: 'off',
+      metric: 'Documentation turnaround',
+      target: 'Notes finished before the clinician leaves the room',
+      description:
+        'Dictate and review a drafted note in the session rather than writing it up later.',
+      basis:
+        'Design target for the documentation workflow. Clinician review is required on every note, so actual turnaround depends on how much editing each note needs.',
+      horizon: 'per session note',
+    },
+    {
+      minProfile: 'off',
+      metric: 'Protected clinic capacity',
+      target: 'Recover the equivalent of a session or more each week',
+      description:
+        'Fewer no-shows and less admin overhead, aimed at converting recovered time into available appointments.',
+      basis:
+        'Design goal, expressed as capacity rather than revenue because the value of a slot varies by clinic. Actual effect depends on your patient mix and how recovered time is used.',
+      horizon: 'per clinician, per week',
+    },
+    {
+      minProfile: 'on',
+      claimId: 'ai_plan_generation',
+      metric: 'Patient follow-through between sessions',
+      target: 'A meaningful improvement in programme completion',
+      description:
+        'Clear plans, timely prompts and visible progress, aimed at helping more patients complete what their physiotherapist prescribed.',
+      basis:
+        'Design goal for the adherence workflow. Adherence depends principally on the clinical relationship and the patient’s circumstances; the software is one contributing factor, not the cause.',
+      horizon: 'per patient programme',
+    },
+  ],
+
   faqs: [
     {
       minProfile: 'off',

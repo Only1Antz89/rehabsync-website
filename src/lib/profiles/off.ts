@@ -422,6 +422,42 @@ export const OFF_PROFILE: WebsiteOfferingProfile = {
     },
   ],
 
+  /**
+   * Design goals — what the product is built to achieve, NOT measured results.
+   *
+   * Rendered in their own clearly-labelled section, never in the metric rail, and excluded from
+   * structured data. Only operational and administrative goals appear in this profile: the software
+   * performs no clinical function here, so a clinical-outcome goal would be a promise it cannot keep.
+   */
+  impactGoals: [
+    {
+      minProfile: 'off',
+      metric: 'Evening admin',
+      target: 'Under 15 minutes after the last patient',
+      description:
+        'Notes, invoices and follow-ups finished inside the working day rather than after it.',
+      basis: 'Design target set from clinician interviews during discovery. Not yet independently measured.',
+      horizon: 'per clinician, per day',
+    },
+    {
+      minProfile: 'off',
+      metric: 'Missed appointments',
+      target: 'A measurable fall in no-shows',
+      description:
+        'Automated reminders, easy rescheduling and waiting-list backfill aimed at protecting clinic capacity.',
+      basis: 'Design goal. Actual effect depends on your patient mix and reminder settings.',
+      horizon: 'per clinic',
+    },
+    {
+      minProfile: 'off',
+      metric: 'One system, not five',
+      target: 'Diary, records, billing and messaging in a single place',
+      description:
+        'Reduce the tool-switching and re-keying that fills a clinic administrator’s day.',
+      basis: 'Product scope commitment — these modules ship as one platform.',
+    },
+  ],
+
   faqs: [
     {
       minProfile: 'off',

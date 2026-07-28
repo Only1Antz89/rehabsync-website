@@ -278,3 +278,137 @@ test('a negative statement about a clinical capability is permitted in off and p
   const issues = validateProfile(withNegative).filter((i) => i.field === 'footerNotice');
   assert.deepEqual(issues, []);
 });
+
+// ── Design goals ────────────────────────────────────────────────────────────
+// The whole point of `ImpactGoal` is that a target can never be mistaken for a measured result.
+// These pin the properties that make that true.
+
+test('every design goal states a traceable basis', () => {
+  for (const profile of Object.values(WEBSITE_OFFERING_PROFILES)) {
+    for (const goal of profile.impactGoals) {
+      assert.ok(
+        goal.basis?.trim(),
+        `${profile.profile} goal '${goal.metric}' has no basis — an untraceable target is not publishable`,
+      );
+      assert.ok(goal.target?.trim(), `${profile.profile} goal '${goal.metric}' has no target`);
+      assert.ok(goal.description?.trim(), `${profile.profile} goal '${goal.metric}' has no description`);
+    }
+  }
+});
+
+test('no design goal is phrased as an achieved result', () => {
+  const claimLike = /\b(saved|achieved|delivered|proven|reduced by|increased by|resulted in)\b/i;
+  for (const profile of Object.values(WEBSITE_OFFERING_PROFILES)) {
+    for (const goal of profile.impactGoals) {
+      assert.doesNotMatch(goal.target, claimLike, `${profile.profile} goal '${goal.metric}' target`);
+      assert.doesNotMatch(
+        goal.description,
+        claimLike,
+        `${profile.profile} goal '${goal.metric}' description`,
+      );
+    }
+  }
+});
+
+test('design goals never appear in structured data', () => {
+  // JSON-LD has no way to express aspiration; a goal placed there is read as a factual claim by
+  // search and AI answer engines.
+  for (const profile of Object.values(WEBSITE_OFFERING_PROFILES)) {
+    const featureText = new Set(
+      profile.structuredData.featureList.map((entry) => entry.text.toLowerCase()),
+    );
+    for (const goal of profile.impactGoals) {
+      assert.ok(
+        !featureText.has(goal.target.toLowerCase()),
+        `${profile.profile} leaks the goal '${goal.metric}' into structured data`,
+      );
+    }
+  }
+});
+
+test('goals and measured metrics are separate collections', () => {
+  // A goal must not also be published as a metric, where it would render as evidence.
+  for (const profile of Object.values(WEBSITE_OFFERING_PROFILES)) {
+    const metricLabels = new Set(profile.metrics.map((m) => m.label.toLowerCase()));
+    for (const goal of profile.impactGoals) {
+      assert.ok(
+        !metricLabels.has(goal.description.toLowerCase()),
+        `${profile.profile} publishes goal '${goal.metric}' as a measured metric`,
+      );
+    }
+  }
+});
+
+test('the off profile promises no clinical outcome goal', () => {
+  // The software performs no clinical function in this profile, so a clinical-outcome target would be
+  // a promise it cannot keep regardless of how it is framed.
+  for (const goal of WEBSITE_OFFERING_PROFILES.off.impactGoals) {
+    assert.equal(goal.minProfile, 'off', `off goal '${goal.metric}' requires a stricter profile`);
+    assert.equal(
+      goal.claimId,
+      undefined,
+      `off goal '${goal.metric}' is tied to a gated clinical claim`,
+    );
+  }
+});
+
+test('the partial profile promises no adherence, recovery or risk outcome', () => {
+  // Partial mode does not interpret patient data, so it cannot target those numbers.
+  const forbidden = /adherence|recovery|injury|risk|readiness/i;
+  for (const goal of WEBSITE_OFFERING_PROFILES.partial.impactGoals) {
+    assert.doesNotMatch(goal.metric, forbidden, `partial goal '${goal.metric}'`);
+    assert.doesNotMatch(goal.target, forbidden, `partial goal '${goal.metric}' target`);
+  }
+});
+
+test('the clinical-outcome goal in the full profile is gated and qualified', () => {
+  const adherence = WEBSITE_OFFERING_PROFILES.on.impactGoals.find((goal) =>
+    /follow-through|adherence/i.test(goal.metric),
+  );
+  assert.ok(adherence, 'expected an adherence goal in the full profile');
+  // It requires the capability that could plausibly influence it…
+  assert.equal(adherence.minProfile, 'on');
+  assert.ok(adherence.claimId, 'the adherence goal must map to a gated clinical claim');
+  // …and its basis must acknowledge the software is a contributing factor, not the cause.
+  assert.match(adherence.basis, /contributing factor|not the cause|depends/i);
+});
+
+test('a goal phrased as an achieved result is rejected by the validator', () => {
+  const broken = {
+    ...WEBSITE_OFFERING_PROFILES.off,
+    impactGoals: [
+      {
+        minProfile: 'off' as WebsiteProfile,
+        metric: 'Clinician time',
+        target: 'Clinics saved 4.5 hours a week',
+        description: 'Our customers saved time.',
+        basis: 'Customer reports.',
+      },
+    ],
+  };
+  const issues = validateProfile(broken);
+  assert.ok(
+    issues.some((issue) => issue.field.startsWith('impactGoals[0]')),
+    'the validator should reject a goal phrased as an achieved result',
+  );
+});
+
+test('a goal with no basis is rejected by the validator', () => {
+  const broken = {
+    ...WEBSITE_OFFERING_PROFILES.off,
+    impactGoals: [
+      {
+        minProfile: 'off' as WebsiteProfile,
+        metric: 'Clinician time',
+        target: 'Around four hours a week',
+        description: 'Less time on admin.',
+        basis: '   ',
+      },
+    ],
+  };
+  const issues = validateProfile(broken);
+  assert.ok(
+    issues.some((issue) => issue.message.includes('no stated basis')),
+    'the validator should reject an untraceable target',
+  );
+});

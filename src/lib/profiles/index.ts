@@ -149,6 +149,12 @@ function collectStrings(profile: WebsiteOfferingProfile): Array<{ field: string;
   });
   profile.testimonials.forEach((t, i) => push(`testimonials[${i}].quote`, t.quote));
   profile.metrics.forEach((m, i) => push(`metrics[${i}].label`, m.label));
+  profile.impactGoals.forEach((g, i) => {
+    push(`impactGoals[${i}].metric`, g.metric);
+    push(`impactGoals[${i}].target`, g.target);
+    push(`impactGoals[${i}].description`, g.description);
+    push(`impactGoals[${i}].basis`, g.basis);
+  });
   profile.faqs.forEach((f, i) => {
     push(`faqs[${i}].question`, f.question);
     push(`faqs[${i}].answer`, f.answer);
@@ -254,6 +260,46 @@ export function validateProfile(profile: WebsiteOfferingProfile): ProfileValidat
       fail(`testimonials[${i}]`, 'A testimonial requires an approved evidence source');
     }
   });
+
+  // Design goals are held to their own standard: a target nobody can trace is not publishable, and a
+  // goal must read as a goal rather than as a measured result.
+  profile.impactGoals.forEach((goal, i) => {
+    if (!goal.basis?.trim()) {
+      fail(`impactGoals[${i}]`, `Goal '${goal.metric}' has no stated basis`);
+    }
+    if (!goal.target?.trim()) {
+      fail(`impactGoals[${i}]`, `Goal '${goal.metric}' has no target`);
+    }
+    if (!goal.description?.trim()) {
+      fail(`impactGoals[${i}]`, `Goal '${goal.metric}' has no description`);
+    }
+    // A goal phrased in the past or perfect tense reads as an achieved result, which is exactly the
+    // confusion this type exists to prevent.
+    const claimLike = /\b(saved|achieved|delivered|proven|reduced by|increased by|resulted in)\b/i;
+    for (const [field, text] of [
+      ['target', goal.target],
+      ['description', goal.description],
+    ] as const) {
+      if (claimLike.test(text)) {
+        fail(
+          `impactGoals[${i}].${field}`,
+          `Goal '${goal.metric}' is phrased as an achieved result rather than a target`,
+        );
+      }
+    }
+  });
+
+  // Structured data has no way to express aspiration: a goal placed there is read by search and AI
+  // engines as a factual claim. Assert none of the goal targets have leaked into the feature list.
+  const goalTargets = new Set(profile.impactGoals.map((goal) => goal.target.toLowerCase()));
+  profile.structuredData.featureList.forEach((entry, i) => {
+    if (goalTargets.has(entry.text.toLowerCase())) {
+      fail(
+        `structuredData.featureList[${i}]`,
+        'A design goal must never appear in structured data — it would be read as a factual claim',
+      );
+    }
+  });
   if (profile.structuredData.aggregateRating && !profile.structuredData.aggregateRating.evidenceSource) {
     fail('structuredData.aggregateRating', 'An aggregate rating requires an approved evidence source');
   }
@@ -275,6 +321,7 @@ export function validateProfile(profile: WebsiteOfferingProfile): ProfileValidat
   checkGated(profile.screenshots, 'screenshots');
   checkGated(profile.testimonials, 'testimonials');
   checkGated(profile.metrics, 'metrics');
+  checkGated(profile.impactGoals, 'impactGoals');
   checkGated(profile.faqs, 'faqs');
   checkGated(profile.structuredData.featureList, 'structuredData.featureList');
   for (const [plan, bullets] of Object.entries(profile.pricingPresentation.planFeatures)) {

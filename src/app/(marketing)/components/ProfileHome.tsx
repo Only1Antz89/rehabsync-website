@@ -4,6 +4,7 @@ import SectionHeading from './SectionHeading';
 import { AnimatedItem, AnimatedSection } from './AnimatedSection';
 import { ClinicalImageFrame, GlassPanel, GradientButton, MetricRail } from './Glass';
 import { ProfileCta } from './ProfileCta';
+import { ImpactGoals } from './ImpactGoals';
 import { getWebsiteConfig } from '@/lib/website-config';
 import type { ResolvedWebsiteConfig } from '@/lib/website-config';
 import { visibleIn } from '@/lib/profiles/types';
@@ -196,6 +197,9 @@ export async function ProfileHome({ config }: { config?: ResolvedWebsiteConfig }
           </div>
         </AnimatedSection>
       )}
+
+      {/* Design goals sit after the measured metric rail, deliberately styled apart from it. */}
+      <ImpactGoals config={resolved} />
 
       <section
         className="mkt-section-band"

@@ -113,6 +113,48 @@ because nothing supported them:
 | "MedGemma 4B / 27B" | pricing bullets | Internal implementation detail that also implied a clinical performance level. |
 | "AI physiotherapist", "predictive recovery" as a headline promise, "Risk signals" | various | Reworded to clinician-reviewed decision support. |
 
+## 5a. Design goals — reframing the removed statistics
+
+Some of the removed figures **can** honestly return, reframed as goals. Others cannot. The
+`ImpactGoal` type exists to hold the ones that can, and to make the framing structural rather than a
+matter of whoever writes the copy.
+
+Three things separate an honest goal from a disguised claim, and all three are enforced:
+
+1. **Framing travels with the number.** Goals render in their own section under "What we are working
+   towards", each card carrying a "Goal — not a measured result" chip and a dashed border distinct
+   from the solid panels used for factual content. A card screenshotted on its own still reads as a
+   goal.
+2. **`basis` is mandatory and rendered.** Every target states what it is derived from, on the page.
+   A figure whose derivation is invisible is indistinguishable from one that was invented.
+3. **Goals never reach structured data.** JSON-LD has no way to express aspiration, so a goal placed
+   there would be read by search and AI answer engines as a factual claim. The validator asserts no
+   goal target appears in `structuredData.featureList`.
+
+The validator also rejects a goal phrased in past or perfect tense ("saved", "achieved", "delivered",
+"proven", "reduced by", "increased by", "resulted in"), because that reads as a result regardless of
+where it sits on the page.
+
+### What happened to each removed figure
+
+| Original | Outcome |
+|---|---|
+| "4.5hrs saved weekly" | **Returned as a goal** in the full profile — "Clinician time returned: around four hours a week", basis stated as an internal design target from time-and-motion estimates, explicitly not an independently measured outcome. |
+| "2.3x faster notes" | **Returned as a goal**, reworded away from a multiplier to something checkable: "Notes finished before the clinician leaves the room". A ratio implies a measured baseline that does not exist. |
+| "8+ extra billable slots" | **Returned as a goal**, restated as recovered capacity rather than revenue, because the value of a slot varies by clinic. |
+| "73% better adherence" | **Returned as a goal, full profile only, without the number.** Adherence is a clinical outcome, gated to the profile whose capabilities could plausibly influence it, and its basis states plainly that adherence depends principally on the clinical relationship — the software is a contributing factor, not the cause. A precise percentage would imply a measurement nobody took. |
+| "92% practitioner satisfaction" | **Not returned.** A satisfaction figure is a survey result. There is no meaningful goal form of it, and inventing a target implies a survey exists. |
+| `aggregateRating` 4.9 / 128 | **Cannot return in any form.** Structured data has no aspirational mode; a rating asserts reviews that do not exist, and search engines treat it as a factual claim. |
+| Six named testimonials | **Cannot return.** Attributed quotes from named people are fabricated, not aspirational. They can only come back when real, attributable ones exist. |
+| "92% form quality" (hero mock) | **Not returned.** Sample data in a UI mock is normally fine, but a fabricated clinical score is the one kind that is not — a reader cannot tell it from a real reading. |
+| "GDPR compliant" badge and FAQ | **Cannot be a goal.** Compliance is an organisational determination, not a product property or a target. The accurate statement — "UK GDPR data handling", and an FAQ describing what the product actually provides — stands. |
+| Named model tiers in pricing | **Not returned.** Internal implementation detail that also implied a clinical performance level. It can return as capability wording if that wording is accurate. |
+
+Goals are gated by `minProfile` like everything else: the `off` profile carries only operational
+targets, because software that performs no clinical function cannot target a clinical outcome. The
+`partial` profile adds a documentation-speed goal (transcription is a real capability there) but no
+adherence, recovery or risk target, because it does not interpret patient data.
+
 ## 6. Route coverage by profile
 
 | Route | off | partial | full |

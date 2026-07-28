@@ -525,6 +525,47 @@ export const PARTIAL_PROFILE: WebsiteOfferingProfile = {
     },
   ],
 
+  /**
+   * Design goals — targets, not measured results. Rendered in their own labelled section and excluded
+   * from structured data.
+   *
+   * Documentation speed is included here because transcription is a real capability in this profile
+   * and the goal is about clinician time, not a clinical outcome. Adherence, recovery and injury-risk
+   * goals are deliberately ABSENT: this profile does not interpret patient data, so it cannot promise
+   * to move those numbers.
+   */
+  impactGoals: [
+    {
+      minProfile: 'off',
+      metric: 'Evening admin',
+      target: 'Under 15 minutes after the last patient',
+      description:
+        'Notes, invoices and follow-ups finished inside the working day rather than after it.',
+      basis: 'Design target set from clinician interviews during discovery. Not yet independently measured.',
+      horizon: 'per clinician, per day',
+    },
+    {
+      minProfile: 'partial',
+      claimId: 'transcription',
+      metric: 'Time spent writing notes',
+      target: 'Dictate in the session, review in under two minutes',
+      description:
+        'Transcription and formatting handle the typing so the clinician reviews and approves rather than composes.',
+      basis:
+        'Design target for the dictation workflow. The clinician still reads and approves every note, so real time saved depends on how much editing they choose to do.',
+      horizon: 'per session note',
+    },
+    {
+      minProfile: 'off',
+      metric: 'Missed appointments',
+      target: 'A measurable fall in no-shows',
+      description:
+        'Automated reminders, easy rescheduling and waiting-list backfill aimed at protecting clinic capacity.',
+      basis: 'Design goal. Actual effect depends on your patient mix and reminder settings.',
+      horizon: 'per clinic',
+    },
+  ],
+
   faqs: [
     {
       minProfile: 'off',

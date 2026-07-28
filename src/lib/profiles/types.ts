@@ -129,14 +129,51 @@ export interface FaqItem extends ProfileGated {
 }
 
 /**
- * A numerical performance claim. Only publishable with an approved evidence source, so a statistic
- * cannot appear in any profile by being typed into a component.
+ * A numerical performance claim stated as FACT. Only publishable with an approved evidence source, so
+ * a statistic cannot appear in any profile by being typed into a component.
  */
 export interface EvidencedMetric extends ProfileGated {
   value: string;
   label: string;
   /** Approved evidence source. Required. */
   evidenceSource: string;
+}
+
+/**
+ * An outcome the product is DESIGNED to achieve, stated as a goal rather than a measured result.
+ *
+ * This is a deliberately separate type from `EvidencedMetric` so the two can never be rendered the
+ * same way or mistaken for one another. A goal is honest marketing when — and only when — the reader
+ * cannot mistake it for evidence:
+ *
+ *   • It is rendered in its own section, under an explicit "what we are working towards" heading,
+ *     with a visible per-item goal label. It never sits in the metric rail beside measured figures.
+ *   • It carries `basis` — what the target is derived from — which is rendered, not just stored.
+ *     A number with no stated basis is not a goal, it is a guess wearing a goal's clothes.
+ *   • It is excluded from structured data entirely. JSON-LD has no way to express aspiration, so a
+ *     goal placed there would be read by search and AI engines as a factual claim.
+ *
+ * Clinical-outcome goals (adherence, recovery, risk) additionally require the capability to exist in
+ * the active profile, via `minProfile` — promising an outcome the software cannot influence is not a
+ * goal either.
+ */
+export interface ImpactGoal extends ProfileGated {
+  /** What is being targeted, e.g. "Clinician time returned". */
+  metric: string;
+  /**
+   * The target itself. May be numeric ("4+ hours per week") or directional ("Materially less evening
+   * admin"). Numeric targets are held to the same evidence-of-derivation standard as any figure.
+   */
+  target: string;
+  /** One sentence on what the goal means in practice. */
+  description: string;
+  /**
+   * Where the target comes from — a design brief, a benchmark, a pilot observation. Rendered on the
+   * page. Required: a target nobody can trace is not publishable.
+   */
+  basis: string;
+  /** Optional timeframe, e.g. "per clinician, per week". */
+  horizon?: string;
 }
 
 export interface SeoContent {
@@ -192,7 +229,10 @@ export interface WebsiteOfferingProfile {
   pricingPresentation: PricingPresentation;
   screenshots: ScreenshotContent[];
   testimonials: TestimonialContent[];
+  /** Measured facts. Each needs an approved evidence source. */
   metrics: EvidencedMetric[];
+  /** Design goals, rendered separately and never as evidence. May be empty. */
+  impactGoals: ImpactGoal[];
   faqs: FaqItem[];
   /** The on-page regulatory notice. Controlled wording; never a compliance claim. */
   regulatoryNotice: string;
