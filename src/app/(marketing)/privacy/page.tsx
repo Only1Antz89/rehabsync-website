@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/privacy' },
-  title: 'Privacy Policy',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('privacy');
+}
 
 const sectionStyle: React.CSSProperties = {
   marginBottom: '2rem',
@@ -46,7 +47,9 @@ const liStyle: React.CSSProperties = {
   marginBottom: '0.35rem',
 };
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('privacy');
   return (
     <section
       className="mkt-section"

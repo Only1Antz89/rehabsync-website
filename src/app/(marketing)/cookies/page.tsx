@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/cookies' },
-  title: 'Cookie Policy',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('cookies');
+}
 
 const sectionStyle: React.CSSProperties = {
   marginBottom: '2rem',
@@ -72,7 +73,9 @@ const tdStyle: React.CSSProperties = {
   lineHeight: 1.5,
 };
 
-export default function CookiePolicyPage() {
+export default async function CookiePolicyPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('cookies');
   return (
     <section
       className="mkt-section"

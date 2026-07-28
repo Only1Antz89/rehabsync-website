@@ -32,6 +32,8 @@ const clinicSizes = [
   '50+ Practitioners',
 ];
 
+// This page is a client component, so its profile route guard lives in `layout.tsx` (a server
+// component) rather than here.
 export default function DemoPage() {
   const [form, setForm] = useState({
     firstName: '',
@@ -283,7 +285,7 @@ export default function DemoPage() {
                     <MessageSquare size={18} /> {state === 'sending' ? 'Sending…' : 'Request Demo'}
                   </button>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                    {['No credit card required', '14-day trial', 'GDPR compliant'].map((item) => (
+                    {['No credit card required', '14-day trial', 'UK GDPR data handling'].map((item) => (
                       <span
                         key={item}
                         style={{

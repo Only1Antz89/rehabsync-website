@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 import { Database, FileCheck2, KeyRound, Lock, RotateCcw, ShieldCheck } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { AnimatedItem, AnimatedSection } from '../components/AnimatedSection';
 import { GlassPanel, PageHero } from '../components/Glass';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/security' },
-  title: 'Security & Privacy',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('security');
+}
 
 const features = [
   { icon: <Lock size={24} />, title: 'Data encryption', desc: 'TLS in transit and encrypted storage for sensitive clinical and operational records.' },
@@ -20,7 +21,9 @@ const features = [
 
 const handling = ['Collection', 'Processing', 'Storage', 'Retention'];
 
-export default function SecurityPage() {
+export default async function SecurityPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('security');
   return (
     <>
       <PageHero

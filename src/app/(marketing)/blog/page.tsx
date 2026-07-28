@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { profileMetadata } from '../../../lib/profile-metadata';
+import { requirePublishedRoute } from '../../../lib/route-guard';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -12,10 +14,9 @@ import SectionHeading from '../components/SectionHeading';
 import { AnimatedItem, AnimatedSection } from '../components/AnimatedSection';
 import { ClinicalImageFrame, GlassPanel, PageHero } from '../components/Glass';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/blog' },
-  title: 'Resources',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return profileMetadata('blog');
+}
 
 const articles = [
   {
@@ -55,7 +56,9 @@ const articles = [
   },
 ];
 
-export default function ResourcesPage() {
+export default async function ResourcesPage() {
+  // 404 when the published offering profile does not include this page.
+  await requirePublishedRoute('blog');
   return (
     <>
       <PageHero

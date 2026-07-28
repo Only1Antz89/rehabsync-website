@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { GradientButton, GlassPanel } from './Glass';
 import BrandLogo from './BrandLogo';
+import { getWebsiteConfig } from '@/lib/website-config';
+import type { ResolvedWebsiteConfig } from '@/lib/website-config';
 
 const PRODUCT_LINKS = [
   { label: 'Features', href: '/features' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Solutions', href: '/solutions' },
   { label: 'Security', href: '/security' },
-  { label: 'Testimonials', href: '/testimonials' },
 ];
 
 const COMPANY_LINKS = [
@@ -45,7 +46,14 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
   );
 }
 
-export default function MarketingFooter() {
+export default async function MarketingFooter({ config }: { config?: ResolvedWebsiteConfig } = {}) {
+  const content = (config ?? (await getWebsiteConfig())).content;
+  // Only link to routes the published profile actually offers, so the footer cannot advertise a page
+  // that 404s (or describes an offering that is not live).
+  const published = new Set(content.routes.map((route) => (route.path ? `/${route.path}` : '/')));
+  const filter = (links: { label: string; href: string }[]) =>
+    links.filter((link) => published.has(link.href));
+
   return (
     <footer
       style={{
@@ -71,7 +79,7 @@ export default function MarketingFooter() {
                 Ready to save time and elevate care?
               </h3>
               <p style={{ fontSize: 16, lineHeight: 1.7, color: 'rgba(255,255,255,.74)', maxWidth: 560 }}>
-                Join forward-thinking physio teams using AI workflows to reduce admin, improve adherence, and keep patients moving.
+                {content.positioning}
               </p>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 24 }}>
                 <GradientButton href="/demo" size="lg">
@@ -99,13 +107,15 @@ export default function MarketingFooter() {
               <BrandLogo inverse />
             </div>
             <p style={{ fontSize: 14, color: 'rgba(255,255,255,.62)', lineHeight: 1.7, maxWidth: 260 }}>
-              The AI-powered operating system for modern physiotherapy teams.
+              {content.displayName === 'Off — Practice management'
+                ? 'Practice-management software for physiotherapy teams.'
+                : content.positioning}
             </p>
           </div>
 
-          <FooterColumn title="Product" links={PRODUCT_LINKS} />
-          <FooterColumn title="Company" links={COMPANY_LINKS} />
-          <FooterColumn title="Legal" links={LEGAL_LINKS} />
+          <FooterColumn title="Product" links={filter(PRODUCT_LINKS)} />
+          <FooterColumn title="Company" links={filter(COMPANY_LINKS)} />
+          <FooterColumn title="Legal" links={filter(LEGAL_LINKS)} />
         </div>
 
         <div
@@ -121,6 +131,11 @@ export default function MarketingFooter() {
           }}
         >
           <p>&copy; {new Date().getFullYear()} RehabSync Ltd. All rights reserved.</p>
+          {/* The profile's controlled footer notice — states plainly what the published offering
+              does and does not do. */}
+          <p style={{ flexBasis: '100%', order: 3, lineHeight: 1.6, maxWidth: 760 }}>
+            {content.footerNotice}
+          </p>
           <p style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             Created &amp; operated by
             <a

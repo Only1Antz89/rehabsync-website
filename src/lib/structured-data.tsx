@@ -1,4 +1,6 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from './site';
+import { allowedIn } from './profiles/types';
+import type { WebsiteOfferingProfile } from './profiles/types';
 
 const JSON_LD_ESCAPES: Record<string, string> = {
   '<': '\\u003c',
@@ -50,34 +52,48 @@ export const websiteSchema: Record<string, unknown> = {
   inLanguage: 'en',
 };
 
-export const softwareApplicationSchema: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: SITE_NAME,
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web, iOS, Android',
-  url: SITE_URL,
-  description: SITE_DESCRIPTION,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'GBP',
-    description: 'Free demo and trial available; subscription plans for clinics.',
-  },
-  featureList: [
-    'AI patient triage',
-    'Kinetix AI exercise plans',
-    'Appointment scheduling',
-    'Patient adherence tracking',
-    'Outcome analytics',
-    'Secure clinic messaging',
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '128',
-  },
-};
+/**
+ * Product structured data built from the ACTIVE offering profile.
+ *
+ * `featureList` and `applicationCategory` come from the profile, so the machine-readable description
+ * search engines and AI answer engines read never advertises a capability the published offering does
+ * not include. `aggregateRating` is emitted only when the profile carries one WITH an approved
+ * evidence source — the previous hard-coded 4.9 / 128 figure had none and was removed.
+ */
+export function softwareApplicationSchemaFor(
+  profile: WebsiteOfferingProfile,
+): Record<string, unknown> {
+  const features = profile.structuredData.featureList
+    .filter((entry) => allowedIn(entry.minProfile, profile.profile))
+    .map((entry) => entry.text);
+
+  const rating = profile.structuredData.aggregateRating;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE_NAME,
+    applicationCategory: profile.structuredData.applicationCategory,
+    operatingSystem: 'Web, iOS, Android',
+    url: SITE_URL,
+    description: profile.seo.description,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'GBP',
+      description: 'Free demo and trial available; subscription plans for clinics.',
+    },
+    featureList: features,
+    ...(rating?.evidenceSource
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: rating.ratingValue,
+            ratingCount: rating.ratingCount,
+          },
+        }
+      : {}),
+  };
+}
 
 export function breadcrumbSchema(
   items: Array<{ name: string; path: string }>,
