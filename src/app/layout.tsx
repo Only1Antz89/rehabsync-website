@@ -1,35 +1,36 @@
-import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
-import './globals.css';
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import "./globals.css";
+import "./marketing.css";
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const rawHost = requestHeaders.get("host") ?? "rehabsync-platform.momentum-7084.chatgpt.site";
+  const host = /^[a-z0-9.-]+(?::\d+)?$/i.test(rawHost) ? rawHost : "rehabsync-platform.momentum-7084.chatgpt.site";
+  const protocol = host.startsWith("localhost") || host.startsWith("127.0.0.1") ? "http" : "https";
+  const base = new URL(`${protocol}://${host}`);
+  const title = "RehabSync — Better care starts with a clearer picture";
+  const description = "A calm, connected workspace for physiotherapy practice management, clinical notes and patient progress.";
+  return {
+    metadataBase: base,
+    title: { default: title, template: "%s | RehabSync" },
+    description,
+    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+    openGraph: { title, description, type: "website", images: [{ url: new URL("/og.png", base), width: 1200, height: 630, alt: "RehabSync physiotherapy practice management" }] },
+    twitter: { card: "summary_large_image", title, description, images: [new URL("/og.png", base)] },
+  };
+}
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} - ${SITE_TAGLINE}`,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  icons: { icon: '/favicon.png' },
-};
-
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover',
-  themeColor: '#0d9488',
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+    <html lang="en">
+      <body>{children}<Analytics /><SpeedInsights /></body>
     </html>
   );
 }
