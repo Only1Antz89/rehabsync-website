@@ -17,7 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: base,
     title: { default: title, template: "%s | RehabSync" },
     description,
-    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+    icons: {
+      icon: [
+        { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: { url: "/favicon-32.png", type: "image/png" },
+      apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    },
     openGraph: { title, description, type: "website", images: [{ url: new URL("/og.png", base), width: 1200, height: 630, alt: "RehabSync physiotherapy practice management" }] },
     twitter: { card: "summary_large_image", title, description, images: [new URL("/og.png", base)] },
   };
