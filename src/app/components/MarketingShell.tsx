@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { APP_URL } from "../../lib/seo";
 
 export function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -53,7 +54,7 @@ export function MarketingFooter() {
           <div><strong>Legal</strong><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link><Link href="/accessibility">Accessibility</Link></div>
         </div>
       </div>
-      <div className="footer-bottom"><span>© 2026 RehabSync Ltd.</span><span>Built for clinical teams across the UK.</span><span className="footer-credit">Made by <a href="https://www.intaillium.com/" rel="noreferrer" target="_blank">IntAillium</a>.</span></div>
+      <div className="footer-bottom"><span>© 2026 RehabSync Ltd.</span><span>Official website: therehabsync.com</span><span><a href={`${APP_URL}/login`}>Customer sign in</a></span><span className="footer-credit">Made by <a href="https://www.intaillium.com/" rel="noreferrer" target="_blank">IntAillium</a>.</span></div>
     </footer>
   );
 }

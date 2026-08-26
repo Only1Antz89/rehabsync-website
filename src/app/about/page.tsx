@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { createPageMetadata } from "../../lib/seo";
 import { Arrow, MarketingPage, PageHero, SharedCTA } from "../components/MarketingShell";
+
+export const metadata = createPageMetadata({
+  title: "About Our Physiotherapy Practice Software",
+  description: "Learn why RehabSync is building connected practice management and patient engagement software around the full physiotherapy rehabilitation journey.",
+  path: "/about",
+});
 
 const productAreas = [
   ["01", "Run the clinic", "Bring scheduling, reminders, staff availability, billing and everyday administration into one organised operational view."],

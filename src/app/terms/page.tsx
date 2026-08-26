@@ -1,2 +1,4 @@
 import LegalPage from "../components/LegalPage";
+import { createPageMetadata } from "../../lib/seo";
+export const metadata = createPageMetadata({title:"Website Terms",description:"Read the terms governing the RehabSync marketing website, product information, clinical boundaries and intellectual property.",path:"/terms"});
 export default function Page(){return <LegalPage title="Website terms" sections={[["Using this website","These terms govern access to the RehabSync marketing website and demonstration materials."],["Information","Product descriptions, availability and pricing may change before a binding customer agreement is formed."],["No clinical advice","Nothing on this website is medical advice. RehabSync does not diagnose or prescribe treatment."],["Intellectual property","Branding, interface designs, content and software remain subject to applicable rights."],["Liability","Final terms must define appropriate limitations under applicable UK law."]]} />;}

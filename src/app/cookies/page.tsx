@@ -1,2 +1,4 @@
 import LegalPage from "../components/LegalPage";
+import { createPageMetadata } from "../../lib/seo";
+export const metadata = createPageMetadata({title:"Cookie Policy",description:"Read how the RehabSync website uses essential technologies and analytics, and learn about visitor cookie choices.",path:"/cookies"});
 export default function Page(){return <LegalPage title="Cookie policy" sections={[["What cookies are","Cookies can store small pieces of information in a browser to support functionality."],["Essential technologies","Essential technologies may support security, sessions and reliable operation."],["Analytics","Optional analytics should use an appropriate legal basis and consent where required."],["Your choices","Visitors should be able to manage non-essential preferences."],["Changes","This policy should be updated when website technologies change."]]} />;}

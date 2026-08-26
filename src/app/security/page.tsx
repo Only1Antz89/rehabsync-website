@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { createPageMetadata } from "../../lib/seo";
 import { FeatureGrid, MarketingPage, PageHero, SharedCTA } from "../components/MarketingShell";
+
+export const metadata = createPageMetadata({
+  title: "Security & Data Protection",
+  description: "Read how RehabSync approaches role-based access, auditability, data minimisation and operational resilience for physiotherapy practice software.",
+  path: "/security",
+});
 
 const controls = [
   { number: "01", title: "Role-based access", copy: "Each user receives access appropriate to their responsibilities.", bullets: ["Clients", "Consultants", "Administrators"] },

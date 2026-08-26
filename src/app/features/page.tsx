@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { createPageMetadata } from "../../lib/seo";
 import { Arrow, FeatureGrid, MarketingPage, PageHero, SharedCTA } from "../components/MarketingShell";
+
+export const metadata = createPageMetadata({
+  title: "Physiotherapy Practice Management Software Features",
+  description: "Explore RehabSync features for physiotherapy clinics: scheduling, clinical records, rehabilitation plans, patient check-ins, billing and team oversight.",
+  path: "/features",
+});
 
 const items = [
   { number: "01", title: "Clinic command centre", copy: "See the diary, capacity and outstanding actions without stitching together separate systems.", bullets: ["Scheduling", "Team oversight", "Billing actions"] },

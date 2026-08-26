@@ -1,2 +1,4 @@
 import LegalPage from "../components/LegalPage";
+import { createPageMetadata } from "../../lib/seo";
+export const metadata = createPageMetadata({title:"Accessibility Statement",description:"Read RehabSync's approach to keyboard access, readable interfaces, colour contrast, assistive technology testing and accessibility feedback.",path:"/accessibility"});
 export default function Page(){return <LegalPage title="Accessibility statement" sections={[["Our commitment","RehabSync aims to create clear, keyboard-accessible and readable experiences."],["Interface design","The product uses visible focus, descriptive labels, responsive layouts and useful colour contrast."],["Known limitations","This demonstration requires continued assistive-technology testing and formal audit."],["Feedback","Contact RehabSync with the page, task and technology involved in any barrier."],["Ongoing review","Accessibility should remain part of design, engineering and regression testing."]]} />;}

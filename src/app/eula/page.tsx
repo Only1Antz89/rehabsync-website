@@ -1,2 +1,4 @@
 import LegalPage from "../components/LegalPage";
+import { createPageMetadata } from "../../lib/seo";
+export const metadata = createPageMetadata({title:"End User Licence Agreement",description:"Read the RehabSync end user licence terms covering authorised access, accounts, restrictions, clinical responsibility and termination.",path:"/eula"});
 export default function Page(){return <LegalPage title="End user licence agreement" sections={[["Licence","Authorised users receive limited access for internal clinical and administrative workflows."],["Accounts","Users should protect credentials and use the service only within their role."],["Restrictions","Users must not circumvent controls, interfere with the service or use it unlawfully."],["Clinical responsibility","The treating clinician remains responsible for assessment, treatment and review."],["Termination","Access may be suspended for security, legal or contractual reasons."]]} />;}

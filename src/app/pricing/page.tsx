@@ -1,5 +1,12 @@
 import { PriceEstimator } from "../components/MarketingInteractive";
+import { createPageMetadata } from "../../lib/seo";
 import { Arrow, MarketingPage, PageHero, SharedCTA } from "../components/MarketingShell";
+
+export const metadata = createPageMetadata({
+  title: "Physiotherapy Practice Management Software Pricing",
+  description: "Compare RehabSync Starter, Clinic and Growth pricing for physiotherapists and UK physiotherapy practices, with monthly and annual options.",
+  path: "/pricing",
+});
 
 const plans = [
   {

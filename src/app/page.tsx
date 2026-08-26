@@ -1,5 +1,13 @@
 import Link from "next/link";
+import { createPageMetadata } from "../lib/seo";
 import { Arrow, MarketingFooter, MarketingHeader, SharedCTA } from "./components/MarketingShell";
+
+export const metadata = createPageMetadata({
+  title: "Physiotherapy Practice Management Software | RehabSync",
+  description:
+    "RehabSync connects scheduling, clinical notes, rehabilitation plans, patient engagement and billing for UK physiotherapy clinics in one calm workspace.",
+  path: "/",
+});
 
 function WellnessCard({ compact = false }: { compact?: boolean }) {
   return (

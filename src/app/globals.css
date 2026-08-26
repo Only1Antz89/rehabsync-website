@@ -1103,6 +1103,14 @@ footer {
   font-size: 0.67rem;
 }
 
+.footer-bottom a {
+  color: inherit;
+}
+
+.footer-bottom a:hover {
+  color: var(--teal-light);
+}
+
 @keyframes reveal {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }

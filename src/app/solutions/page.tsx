@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { createPageMetadata } from "../../lib/seo";
 import { Arrow, MarketingPage, PageHero, SharedCTA } from "../components/MarketingShell";
+
+export const metadata = createPageMetadata({
+  title: "Physiotherapy Software for Consultants, Clinics & Networks",
+  description: "See how RehabSync supports independent physiotherapists, growing clinics and multi-location providers with connected, role-focused workspaces.",
+  path: "/solutions",
+});
 
 const solutions = [
   ["solo", "Independent consultants", "Run the practice without letting admin run you.", "Keep appointments, notes, programmes, invoices and patient updates in one workspace sized for an independent clinician.", "/consultant", "View consultant dashboard"],
