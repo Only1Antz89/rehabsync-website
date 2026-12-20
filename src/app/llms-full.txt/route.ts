@@ -1,3 +1,4 @@
+import { plans } from "../../lib/plans";
 import { APP_URL, SITE_URL } from "../../lib/seo";
 
 export const dynamic = "force-static";
@@ -27,9 +28,7 @@ RehabSync supports qualified clinicians by organising information and workflow. 
 
 ## Published plans
 
-- Starter: £29 per consultant per month, or £23 per month with annual billing.
-- Clinic: £79 per consultant per month, or £63 per month with annual billing.
-- Growth: £149 per consultant per month, or £119 per month with annual billing.
+${plans.map((plan) => `- ${plan.name}: £${plan.monthly} per consultant per month, or £${plan.annual} per month with annual billing.`).join("\n")}
 - Enterprise: contact RehabSync for requirements.
 - Published trial: 14 days without a credit card.
 

@@ -1,3 +1,4 @@
+import { plans } from "../../lib/plans";
 import { PriceEstimator } from "../components/MarketingInteractive";
 import { createPageMetadata } from "../../lib/seo";
 import { Arrow, MarketingPage, PageHero, SharedCTA } from "../components/MarketingShell";
@@ -7,34 +8,6 @@ export const metadata = createPageMetadata({
   description: "Compare RehabSync Starter, Clinic and Growth pricing for physiotherapists and UK physiotherapy practices, with monthly and annual options.",
   path: "/pricing",
 });
-
-const plans = [
-  {
-    name: "Starter",
-    audience: "For solo physiotherapists and new clinics",
-    monthly: 29,
-    annual: 23,
-    features: ["Up to 50 active patients per consultant", "Appointment scheduling and reminders", "Patient records and documents", "Manual rehabilitation programme builder", "Patient messaging", "Exercise completion logging"],
-    href: "https://rehabsync.app/register?plan=starter",
-  },
-  {
-    name: "Clinic",
-    audience: "For growing practices",
-    monthly: 79,
-    annual: 63,
-    popular: true,
-    features: ["Up to 200 active patients per consultant", "Shared records and handovers", "Invoicing, payments and statements", "Insurance billing administration", "Clinic analytics dashboard", "Staff rotas and time off"],
-    href: "https://rehabsync.app/register?plan=clinic",
-  },
-  {
-    name: "Growth",
-    audience: "For multi-practitioner clinics",
-    monthly: 149,
-    annual: 119,
-    features: ["Up to 500 active patients per consultant", "Multi-location reporting", "White-label branding and custom domain", "API access", "Workload and capacity reporting", "Dedicated success support"],
-    href: "https://rehabsync.app/register?plan=growth",
-  },
-];
 
 export default function PricingPage() {
   return (

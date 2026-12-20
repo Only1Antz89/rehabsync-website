@@ -1,17 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { plans } from "../../lib/plans";
 
 export function PriceEstimator() {
   const [consultants, setConsultants] = useState(3);
   const [plan, setPlan] = useState<"starter" | "clinic" | "growth">("clinic");
   const [billing, setBilling] = useState<"monthly" | "annual">("annual");
-  const prices = {
-    starter: { label: "Starter", monthly: 29, annual: 23 },
-    clinic: { label: "Clinic", monthly: 79, annual: 63 },
-    growth: { label: "Growth", monthly: 149, annual: 119 },
-  } as const;
-  const selected = prices[plan];
+  const selected = plans.find((entry) => entry.id === plan) ?? plans[0];
   const unitPrice = selected[billing];
   const total = useMemo(() => consultants * unitPrice, [consultants, unitPrice]);
   return (
@@ -23,10 +19,10 @@ export function PriceEstimator() {
       </div>
       <div className="estimator-body">
         <div className="estimator-controls">
-          <fieldset><legend>Plan</legend><div className="plan-picker">{(Object.keys(prices) as Array<keyof typeof prices>).map((key) => <button className={plan === key ? "active" : ""} key={key} onClick={() => setPlan(key)} type="button"><span>{prices[key].label}</span><small>£{prices[key][billing]}/consultant</small></button>)}</div></fieldset>
+          <fieldset><legend>Plan</legend><div className="plan-picker">{plans.map((entry) => <button className={plan === entry.id ? "active" : ""} key={entry.id} onClick={() => setPlan(entry.id)} type="button"><span>{entry.name}</span><small>£{entry[billing]}/consultant</small></button>)}</div></fieldset>
           <div className="consultant-control"><div><label htmlFor="consultants">Consultants</label><output htmlFor="consultants">{consultants}</output></div><input id="consultants" min="1" max="50" type="range" value={consultants} onChange={(event) => setConsultants(Number(event.target.value))} /><div className="range-labels"><span>1</span><span>50</span></div></div>
         </div>
-        <aside className="estimate-summary"><span>{selected.label} · {billing === "annual" ? "billed annually" : "monthly"}</span><strong>£{total}<small>/month</small></strong><p>£{unitPrice} × {consultants} consultant{consultants === 1 ? "" : "s"}{billing === "annual" ? ", billed annually" : ""}.</p><a className="button button-light" href={`https://rehabsync.app/register?plan=${plan}`}>Start free trial <span aria-hidden="true">↗</span></a></aside>
+        <aside className="estimate-summary"><span>{selected.name} · {billing === "annual" ? "billed annually" : "monthly"}</span><strong>£{total}<small>/month</small></strong><p>£{unitPrice} × {consultants} consultant{consultants === 1 ? "" : "s"}{billing === "annual" ? ", billed annually" : ""}.</p><a className="button button-light" href={selected.href}>Start free trial <span aria-hidden="true">↗</span></a></aside>
       </div>
       <p className="estimate-note">Estimate shown in GBP, excluding any applicable taxes. Contact us for Enterprise requirements.</p>
     </div>
@@ -35,12 +31,13 @@ export function PriceEstimator() {
 
 export function FAQAccordion({ items }: { items: Array<[string, string]> }) {
   const [open, setOpen] = useState(0);
+  const id = useId();
   return (
     <div className="faq-list">
       {items.map(([question, answer], index) => (
         <article className={open === index ? "open" : ""} key={question}>
-          <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}><span>{question}</span><b>{open === index ? "−" : "+"}</b></button>
-          {open === index ? <p>{answer}</p> : null}
+          <button type="button" aria-expanded={open === index} aria-controls={`${id}-${index}`} onClick={() => setOpen(open === index ? -1 : index)}><span>{question}</span><b>{open === index ? "−" : "+"}</b></button>
+          <p id={`${id}-${index}`} hidden={open !== index}>{answer}</p>
         </article>
       ))}
     </div>

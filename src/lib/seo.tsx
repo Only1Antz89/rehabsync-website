@@ -1,3 +1,4 @@
+import { plans } from "./plans";
 import type { Metadata } from "next";
 
 export const SITE_NAME = "RehabSync";
@@ -115,32 +116,14 @@ export const siteStructuredData = {
         "Patient check-ins and engagement",
         "Clinic billing and operational oversight",
       ],
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Starter",
-          price: "29",
-          priceCurrency: "GBP",
-          url: absoluteUrl("/pricing"),
-          category: "Monthly subscription per consultant",
-        },
-        {
-          "@type": "Offer",
-          name: "Clinic",
-          price: "79",
-          priceCurrency: "GBP",
-          url: absoluteUrl("/pricing"),
-          category: "Monthly subscription per consultant",
-        },
-        {
-          "@type": "Offer",
-          name: "Growth",
-          price: "149",
-          priceCurrency: "GBP",
-          url: absoluteUrl("/pricing"),
-          category: "Monthly subscription per consultant",
-        },
-      ],
+      offers: plans.map((plan) => ({
+        "@type": "Offer",
+        name: plan.name,
+        price: String(plan.monthly),
+        priceCurrency: "GBP",
+        url: absoluteUrl("/pricing"),
+        category: "Monthly subscription per consultant",
+      })),
     },
   ],
 };
